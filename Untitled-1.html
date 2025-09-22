@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lasture with Carol</title>
+  <style>
+    body {font-family: Arial, sans-serif; margin:0; padding:0; background:linear-gradient(135deg, #fffafc, #ffe1ec);} 
+    header {background:url('https://i.pinimg.com/1200x/7e/99/04/7e99046ce98edfa3a2091f0fe9411044.jpg') center/cover no-repeat; color:#fff; text-align:center; padding:100px 20px; position:relative;}
+    header::after {content:""; position:absolute; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5);} 
+    header h1, header p, header button {position:relative; z-index:1;} 
+    header h1 {font-size:2.5em; margin:0;} 
+    header p {font-size:1.2em; margin:10px 0 20px;} 
+    header button {background: linear-gradient(135deg, #ffecd2, #fcb69f); border:none; padding:12px 24px; border-radius:30px; font-weight:bold; cursor:pointer;}
+
+    .category {padding:40px;}
+    .category h2 {text-align:center; margin-bottom:20px; color:#333;}
+    .products {display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px;} 
+    .product {background:rgba(255,255,255,0.85); border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.1); padding:15px; text-align:center; transition:transform 0.2s, box-shadow 0.2s;} 
+    .product:hover {transform:translateY(-5px); box-shadow:0 6px 16px rgba(0,0,0,0.15);}  
+    .product img {max-width:100%; border-radius:10px;} 
+    .product h3 {margin:10px 0; font-size:1.1em;} 
+    .product p {margin:5px 0; color:#555;} 
+    .product button {background:#fcb69f; border:none; padding:8px 16px; border-radius:20px; color:#fff; cursor:pointer; transition:background 0.2s;} 
+    .product button:hover {background:#f9844a;}
+
+    #cart {position:fixed;bottom:0;left:0;width:100%;background:#fff;border-top:2px solid #eee;display:flex;justify-content:space-between;align-items:center;padding:15px;box-shadow:0 -2px 8px rgba(0,0,0,0.1);} 
+    #cart button {background: linear-gradient(135deg, #ffecd2, #fcb69f); border:none;padding:8px 16px;border-radius:20px;color:#fff;font-weight:bold;cursor:pointer;margin-left:10px;}
+
+    /* Footer */
+    footer {background:#111;color:#fff;padding:40px 20px;margin-top:60px;} 
+    footer h3 {color:#fcb69f;margin-bottom:10px;} 
+    footer a {color:#fcb69f;text-decoration:none;} 
+    .footer-sections {display:flex;flex-wrap:wrap;justify-content:center;gap:30px;text-align:center;} 
+    .footer-sections div {flex:1 1 200px;} 
+    .footer-bottom {text-align:center;margin-top:30px;border-top:1px solid #333;padding-top:15px;font-size:14px;color:#bbb;} 
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>✨ Lasture with Carol ✨</h1>
+    <p>Shine Every Day with Elegant Bracelets, Earrings & Accessories</p>
+    <button>🛒 Shop Now</button>
+  </header>
+
+  <!-- Bracelets -->
+  <section class="category">
+    <h2>Bracelets</h2>
+    <div class="products">
+      <div class="product">
+        <img src="https://i.pinimg.com/736x/67/ec/05/67ec055116e6251cca1bd5d3d5f89dd7.jpg" alt="Bracelet">
+        <h3>Bracelet</h3>
+        <p>50 Ksh</p>
+        <button onclick="addToCart('Bracelet', 50)">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="https://i.pinimg.com/736x/9f/c8/85/9fc8859c5dd8145e1117b858b86e0e48.jpg" alt="Bracelet">
+        <h3>Bracelet</h3>
+        <p>50 Ksh</p>
+        <button onclick="addToCart('Bracelet', 50)">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="https://i.pinimg.com/736x/1d/fb/1d/1dfb1d4ce769fc95f398440e00ad7535.jpg" alt="Bracelet">
+        <h3>Bracelet</h3>
+        <p>50 Ksh</p>
+        <button onclick="addToCart('Bracelet', 50)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Earrings -->
+  <section class="category">
+    <h2>Earrings</h2>
+    <div class="products">
+      <div class="product">
+        <img src="https://i.pinimg.com/736x/6b/04/93/6b0493b5d000fa9436441d43aa6b486a.jpg" alt="Earring">
+        <h3>Earring</h3>
+        <p>100 Ksh</p>
+        <button onclick="addToCart('Earring', 100)">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="https://i.pinimg.com/1200x/b8/30/48/b830482b4bb21445e0dc6dca721d66d8.jpg" alt="Earring">
+        <h3>Earring</h3>
+        <p>100 Ksh</p>
+        <button onclick="addToCart('Earring', 100)">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="/mnt/data/a395e2a1-ec52-4e4c-ba78-05a7b497622f.png" alt="Gold Earring Collection">
+        <h3>Gold Earring Collection</h3>
+        <p>100 Ksh</p>
+        <button onclick="addToCart('Gold Earring Collection', 100)">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="https://i.pinimg.com/736x/fe/6d/d7/fe6dd7835fbf2712ad3b799cdb6d9caa.jpg" alt="Earring">
+        <h3>Earring</h3>
+        <p>100 Ksh</p>
+        <button onclick="addToCart('Earring', 100)">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="https://i.pinimg.com/736x/38/00/8a/38008a430e70689ec0a0313864414b2c.jpg" alt="Earring">
+        <h3>Earring</h3>
+        <p>100 Ksh</p>
+        <button onclick="addToCart('Earring', 100)">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="https://i.pinimg.com/736x/a2/e8/b2/a2e8b21f838fd6af51944a7ed4258bce.jpg" alt="Earring">
+        <h3>Earring</h3>
+        <p>100 Ksh</p>
+        <button onclick="addToCart('Earring', 100)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Necklaces -->
+  <section class="category">
+    <h2>Necklaces</h2>
+    <div class="products">
+      <div class="product">
+        <img src="https://i.pinimg.com/1200x/7e/99/04/7e99046ce98edfa3a2091f0fe9411044.jpg" alt="Necklace with Earrings">
+        <h3>Necklace with Earrings</h3>
+        <p>250 Ksh</p>
+        <button onclick="addToCart('Necklace with Earrings', 250)">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="https://i.pinimg.com/736x/28/fe/6d/28fe6d8836aac0b2db3a44b2201270de.jpg" alt="Neck Chain">
+        <h3>Neck Chain</h3>
+        <p>200 Ksh</p>
+        <button onclick="addToCart('Neck Chain', 200)">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="https://i.pinimg.com/736x/f6/6c/b8/f66cb8ab17c81f50f912790a6c070509.jpg" alt="Necklace">
+        <h3>Necklace</h3>
+        <p>200 Ksh</p>
+        <button onclick="addToCart('Necklace', 200)">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="https://i.pinimg.com/736x/d4/51/f5/d451f574666f6e6c49b703e01f469996.jpg" alt="Necklace with Earrings">
+        <h3>Necklace with Earrings</h3>
+        <p>250 Ksh</p>
+        <button onclick="addToCart('Necklace with Earrings', 250)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hair Accessories -->
+  <section class="category">
+    <h2>Hair Accessories</h2>
+    <div class="products">
+      <div class="product">
+        <img src="https://i.pinimg.com/1200x/86/ea/1f/86ea1f791e2572e825395327b68793ea.jpg" alt="Scrunchies">
+        <h3>Scrunchies</h3>
+        <p>100 Ksh</p>
+        <button onclick="addToCart('Scrunchies', 100)">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="https://i.pinimg.com/736x/10/07/f3/1007f3b311d5e1cab23aba75a642139d.jpg" alt="Hair Clip">
+        <h3>Hair Clip</h3>
+        <p>100 Ksh</p>
+        <button onclick="addToCart('Hair Clip', 100)">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="https://i.pinimg.com/736x/30/4a/1a/304a1a71143f3e9467f7786c6e0fbe88.jpg" alt="Hair Clip">
+        <h3>Hair Clip</h3>
+        <p>100 Ksh</p>
+        <button onclick="addToCart('Hair Clip', 100)">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="https://i.pinimg.com/736x/8c/2a/3d/8c2a3db5d80d0d6d74e4978c8a46d588.jpg" alt="Hair Clip">
+        <h3>Hair Clip</h3>
+        <p>100 Ksh</p>
+        <button onclick="addToCart('Hair Clip', 100)">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="https://i.pinimg.com/736x/fd/85/f4/fd85f4c90df25ce29cf7f561279bd003.jpg" alt="Hair Clip">
+        <h3>Hair Clip</h3>
+        <p>100 Ksh</p>
+        <button onclick="addToCart('Hair Clip', 100)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Bar -->
+  <div id="cart">
+    <span id="cartTotal">Cart Total: 0 Ksh</span>
+    <div>
+      <button onclick="viewCart()">View Cart</button>
+      <button onclick="openCheckout()">Checkout</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-sections">
+      <div>
+        <h3>Contact</h3>
+        <p>📞 +254769529198</p>
+        <p>✉️ <a href="mailto:carolmain810@gmail.com">carolmain810@gmail.com</a></p>
+        <p>📍 Nchiru, Meru County, Kenya</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <p><a href="#">Home</a></p>
+        <p><a href="#">Shop</a></p>
+        <p><a href="#">About</a></p>
+        <p><a href="#">Contact</a></p>
+      </div>
+      <div>
+        <h3>Follow Us</h3>
+        <p>📸 <a href="https://instagram.com/carolmaina" target="_blank">Instagram</a></p>
+        <p>🎵 <a href="https://tiktok.com/@carolmaina" target="_blank">TikTok</a></p>
+        <p>📘 <a href="https://facebook.com/CarolMaina" target="_blank">Facebook</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Lasture with Carol. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    let cart = [];
+
+    function addToCart(product, price) {
+      let item = cart.find(i => i.product === product);
+      if(item){
+        item.quantity++;
+      } else {
+        cart.push({product, price, quantity:1});
+      }
+      updateCart();
+    }
+
+    function updateCart(){
+      let total = cart.reduce((sum, i) => sum + i.price * i.quantity, 0);
+      document.getElementById('cartTotal').innerText = `Cart Total: ${total} Ksh`;
+    }
+
+    function viewCart(){
+      let cartDetails = cart.map(i => `${i.product} x ${i.quantity} - ${i.price * i.quantity} Ksh`).join("\n");
+      if(cartDetails === "") cartDetails = "Your cart is empty.";
+      alert("Your Cart:\n-----------------\n" + cartDetails);
+    }
+
+    function openCheckout(){
+      alert("Go to Mpesa → Lipa na Mpesa → Send Money\nPhone Number: 0769529198\nAmount: " + cart.reduce((sum, i) => sum + i.price * i.quantity, 0) + " Ksh\n\n✅ After payment, send a screenshot via WhatsApp or Instagram to confirm your order.");
+    }
+  </script>
+
+</body>
+</html>
